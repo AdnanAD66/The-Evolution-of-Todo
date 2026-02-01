@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.specify/scripts/bash/check-prerequisites.sh --json --paths-only)",
+      "Bash(git fetch origin)",
+      "Bash(.specify/scripts/bash/update-agent-context.sh claude)",
+      "Bash(python -m pytest tests/test_models.py -v)",
+      "Bash(python3 -m pytest tests/test_models.py -v)",
+      "Bash(pip3 install --break-system-packages -r requirements.txt)",
+      "Bash(python3 -m pytest test_main.py::test_create_and_get_user -v)",
+      "Bash(python3 -m pytest test_main.py -v)",
+      "Bash(python3 -m pytest test_main.py::test_task_lifecycle -v)",
+      "Bash(python3 -m pytest test_main_clean.py -v)",
+      "Bash(python3 -m pytest test_main_clean.py::test_create_and_get_user -v)",
+      "Bash(python3 -c \"\nfrom main import app\nfrom fastapi.testclient import TestClient\n\n# Test the app\nclient = TestClient\\(app\\)\nresponse = client.get\\(''/''\\)\nprint\\(''Response status:'', response.status_code\\)\nprint\\(''Response JSON:'', response.json\\(\\)\\)\n\n# Test health check\nresponse = client.get\\(''/health''\\)\nprint\\(''Health status:'', response.status_code\\)\nprint\\(''Health JSON:'', response.json\\(\\)\\)\n\")",
+      "Bash(curl -s http://localhost:8000/)",
+      "Bash(curl -s -X POST http://localhost:8000/api/users -H \"Content-Type: application/json\" -d '{\"\"email\"\":\"\"test@example.com\"\", \"\"name\"\":\"\"Test User\"\"}')",
+      "Bash(pkill -f uvicorn)",
+      "Bash(curl -s -X POST http://localhost:8000/api/users -H \"Content-Type: application/json\" -d '{\"\"email\"\":\"\"newuser@example.com\"\", \"\"name\"\":\"\"New User\"\"}')",
+      "Bash(curl -s -X POST http://localhost:8000/api/newuser@example.com/tasks -H \"Content-Type: application/json\" -d '{\"\"title\"\":\"\"Test Task\"\", \"\"description\"\":\"\"Test Description\"\"}')",
+      "Bash(curl -s http://localhost:8000/api/newuser@example.com/tasks)",
+      "Bash(curl -s -X PUT http://localhost:8000/api/newuser@example.com/tasks/1 -H \"Content-Type: application/json\" -d '{\"\"title\"\":\"\"Updated Test Task\"\", \"\"description\"\":\"\"Updated Description\"\"}')",
+      "Bash(curl -s -X PATCH http://localhost:8000/api/newuser@example.com/tasks/1/complete -H \"Content-Type: application/json\")",
+      "Bash(curl -s -X DELETE http://localhost:8000/api/newuser@example.com/tasks/1)",
+      "Bash(curl -s -X POST http://localhost:8000/api/users -H \"Content-Type: application/json\" -d '{\"\"email\"\":\"\"authuser@example.com\"\", \"\"name\"\":\"\"Auth User\"\"}')",
+      "Bash(tree backend/)",
+      "Bash(pip3 install --break-system-packages python-jose[cryptography])",
+      "Bash(curl -s -X POST http://localhost:8000/api/users -H \"Content-Type: application/json\" -d '{\"\"email\"\":\"\"testuser@example.com\"\", \"\"name\"\":\"\"Test User\"\"}')",
+      "Bash(curl -s -X POST \"http://localhost:8000/api/auth/login?email=testuser@example.com&password=dummy\" -H \"Content-Type: application/json\")"
+    ]
+  }
+}
