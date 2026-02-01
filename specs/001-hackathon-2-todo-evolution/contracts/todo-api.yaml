@@ -1,0 +1,333 @@
+openapi: 3.0.3
+info:
+  title: Todo API
+  description: API for managing todo tasks in the Hackathon II project
+  version: 1.0.0
+servers:
+  - url: http://localhost:8000
+    description: Development server
+  - url: https://api.todo-app.com
+    description: Production server
+paths:
+  /api/{user_id}/tasks:
+    get:
+      summary: List all tasks for a user
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The ID of the user
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [all, pending, completed]
+          description: Filter tasks by status
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [created, title, due_date]
+          description: Sort tasks by field
+      responses:
+        '200':
+          description: List of tasks
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Task'
+        '401':
+          description: Unauthorized
+        '404':
+          description: User not found
+    post:
+      summary: Create a new task
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The ID of the user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTaskRequest'
+      responses:
+        '201':
+          description: Task created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '400':
+          description: Invalid input
+        '401':
+          description: Unauthorized
+  /api/{user_id}/tasks/{id}:
+    get:
+      summary: Get task details
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The ID of the user
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: The ID of the task
+      responses:
+        '200':
+          description: Task details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '401':
+          description: Unauthorized
+        '404':
+          description: Task not found
+    put:
+      summary: Update a task
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The ID of the user
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: The ID of the task
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateTaskRequest'
+      responses:
+        '200':
+          description: Task updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '400':
+          description: Invalid input
+        '401':
+          description: Unauthorized
+        '404':
+          description: Task not found
+    delete:
+      summary: Delete a task
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The ID of the user
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: The ID of the task
+      responses:
+        '200':
+          description: Task deleted successfully
+        '401':
+          description: Unauthorized
+        '404':
+          description: Task not found
+  /api/{user_id}/tasks/{id}/complete:
+    patch:
+      summary: Toggle task completion status
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The ID of the user
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: The ID of the task
+      responses:
+        '200':
+          description: Task completion status updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '401':
+          description: Unauthorized
+        '404':
+          description: Task not found
+  /api/{user_id}/chat:
+    post:
+      summary: Send message to AI chatbot
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The ID of the user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatMessageRequest'
+      responses:
+        '200':
+          description: AI response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatMessageResponse'
+        '401':
+          description: Unauthorized
+        '400':
+          description: Invalid input
+components:
+  schemas:
+    Task:
+      type: object
+      required:
+        - id
+        - user_id
+        - title
+        - completed
+        - created_at
+        - updated_at
+      properties:
+        id:
+          type: integer
+          description: Unique identifier for the task
+        user_id:
+          type: string
+          description: ID of the user who owns the task
+        title:
+          type: string
+          description: Title of the task
+          maxLength: 200
+        description:
+          type: string
+          description: Optional description of the task
+          maxLength: 1000
+        completed:
+          type: boolean
+          description: Whether the task is completed
+        priority:
+          type: string
+          enum: [low, medium, high]
+          description: Priority level of the task
+        due_date:
+          type: string
+          format: date-time
+          description: Optional due date for the task
+        created_at:
+          type: string
+          format: date-time
+          description: Timestamp when the task was created
+        updated_at:
+          type: string
+          format: date-time
+          description: Timestamp when the task was last updated
+    CreateTaskRequest:
+      type: object
+      required:
+        - title
+      properties:
+        title:
+          type: string
+          description: Title of the task
+          maxLength: 200
+        description:
+          type: string
+          description: Optional description of the task
+          maxLength: 1000
+        priority:
+          type: string
+          enum: [low, medium, high]
+          description: Priority level of the task
+          default: medium
+        due_date:
+          type: string
+          format: date-time
+          description: Optional due date for the task
+    UpdateTaskRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          description: New title of the task
+          maxLength: 200
+        description:
+          type: string
+          description: New description of the task
+          maxLength: 1000
+        priority:
+          type: string
+          enum: [low, medium, high]
+          description: New priority level of the task
+        due_date:
+          type: string
+          format: date-time
+          description: New due date for the task
+        completed:
+          type: boolean
+          description: New completion status
+    ChatMessageRequest:
+      type: object
+      required:
+        - message
+      properties:
+        conversation_id:
+          type: integer
+          description: Existing conversation ID (creates new if not provided)
+        message:
+          type: string
+          description: User's natural language message
+    ChatMessageResponse:
+      type: object
+      required:
+        - conversation_id
+        - response
+      properties:
+        conversation_id:
+          type: integer
+          description: The conversation ID
+        response:
+          type: string
+          description: AI assistant's response
+        tool_calls:
+          type: array
+          items:
+            type: object
+          description: List of MCP tools invoked
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - BearerAuth: []

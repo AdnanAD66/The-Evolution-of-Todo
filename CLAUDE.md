@@ -208,3 +208,10 @@ Wait for consent; never auto-create ADRs. Group related decisions (stacks, authe
 
 ## Code Standards
 See `.specify/memory/constitution.md` for code quality, testing, performance, security, and architecture principles.
+
+## Active Technologies
+- Python 3.11, TypeScript/JavaScript, Next.js 16+ + FastAPI, SQLModel, Neon PostgreSQL, Better Auth, OpenAI Agents SDK, Official MCP SDK (001-hackathon-2-todo-evolution)
+- Neon Serverless PostgreSQL (001-hackathon-2-todo-evolution)
+
+## Recent Changes
+- 001-hackathon-2-todo-evolution: Added Python 3.11, TypeScript/JavaScript, Next.js 16+ + FastAPI, SQLModel, Neon PostgreSQL, Better Auth, OpenAI Agents SDK, Official MCP SDK
